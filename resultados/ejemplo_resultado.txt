@@ -1,0 +1,19 @@
+EJEMPLO ILUSTRATIVO (no generado por el modelo)
+
+Resumen ejecutivo
+Proyecto web de inventario previsto para 12 semanas, con alcance centrado en entradas, salidas y existencias.
+
+Fases propuestas
+1. Descubrimiento y definición de alcance.
+2. Diseño de datos y experiencia de usuario.
+3. Desarrollo incremental.
+4. Pruebas y correcciones.
+5. Capacitación y entrega.
+
+Riesgos principales
+- Información incompleta de productos.
+- Disponibilidad parcial del representante del cliente.
+- Presupuesto limitado.
+
+Prioridad y próxima acción
+Validar el catálogo mínimo de productos, reglas de inventario y criterios de aceptación con el cliente.

@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Nexo · Agente de Proyectos</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap');
+    :root{--ink:#14221f;--muted:#64746f;--cream:#f4f1e9;--card:#fffdf8;--green:#176b57;--mint:#b9e7d3;--lime:#d9ee94;--line:#dce3dc;--danger:#b54242;--shadow:0 24px 60px rgba(24,53,45,.12)}
+    *{box-sizing:border-box} body{margin:0;background:radial-gradient(circle at 8% 8%,#dcefcf 0,transparent 24%),radial-gradient(circle at 93% 90%,#bce4d8 0,transparent 27%),var(--cream);color:var(--ink);font-family:'DM Sans',sans-serif;min-height:100vh}
+    body:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.28;background-image:linear-gradient(rgba(23,107,87,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(23,107,87,.06) 1px,transparent 1px);background-size:32px 32px}
+    .shell{position:relative;display:grid;grid-template-columns:260px minmax(0,1fr);min-height:100vh;padding:18px;gap:18px}.sidebar{background:#173c34;color:white;border-radius:26px;padding:24px 18px;display:flex;flex-direction:column;box-shadow:var(--shadow)}
+    .brand{display:flex;align-items:center;gap:12px;padding:4px 8px 28px}.logo{width:42px;height:42px;border-radius:14px;background:var(--lime);display:grid;place-items:center;color:#173c34;font:800 22px Manrope}.brand strong{font:700 19px Manrope}.brand small{display:block;color:#a9c8c0;margin-top:2px}
+    .nav{display:grid;gap:8px}.nav button{border:0;background:transparent;color:#bdd0cb;text-align:left;padding:13px 14px;border-radius:13px;font:600 14px 'DM Sans';cursor:pointer;transition:.2s}.nav button:hover,.nav button.active{background:#28594d;color:white;transform:translateX(3px)}.nav i{display:inline-block;width:24px;font-style:normal}
+    .status-card{margin-top:auto;background:#214b41;border:1px solid #39675c;border-radius:17px;padding:15px}.status-row{display:flex;align-items:center;gap:9px;font-weight:600}.dot{width:9px;height:9px;border-radius:50%;background:#f0aa61;box-shadow:0 0 0 5px rgba(240,170,97,.12)}.dot.ok{background:#8fe0a8;box-shadow:0 0 0 5px rgba(143,224,168,.12)}.status-card small{color:#a9c8c0;display:block;margin-top:9px;word-break:break-word}
+    main{min-width:0;padding:18px 24px 28px;max-width:1380px;width:100%;margin:auto}.topbar{display:flex;align-items:center;justify-content:space-between;margin-bottom:26px}.eyebrow{color:var(--green);font-weight:700;text-transform:uppercase;letter-spacing:.12em;font-size:12px}.topbar h1{font:800 clamp(25px,3vw,40px) Manrope;margin:5px 0 0;letter-spacing:-.04em}.pill{background:rgba(255,255,255,.62);border:1px solid white;padding:10px 14px;border-radius:99px;color:var(--muted);font-size:13px;backdrop-filter:blur(8px)}
+    .view{display:none;animation:rise .35s ease}.view.active{display:block}@keyframes rise{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+    .grid{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(300px,.8fr);gap:18px}.card{background:rgba(255,253,248,.9);border:1px solid rgba(255,255,255,.85);border-radius:23px;padding:24px;box-shadow:0 14px 40px rgba(35,67,58,.08);backdrop-filter:blur(12px)}.card h2{font:700 20px Manrope;margin:0 0 5px}.sub{color:var(--muted);margin:0 0 22px;font-size:14px}
+    .fields{display:grid;grid-template-columns:1fr 1fr;gap:15px}.field.full{grid-column:1/-1}label{display:block;font-weight:700;font-size:12px;margin:0 0 7px;text-transform:uppercase;letter-spacing:.05em;color:#52645e}input,textarea{width:100%;border:1px solid var(--line);background:#fbfaf5;border-radius:13px;padding:13px 14px;color:var(--ink);font:500 14px 'DM Sans';outline:none;transition:.2s}textarea{min-height:92px;resize:vertical}input:focus,textarea:focus{border-color:#58a991;box-shadow:0 0 0 4px rgba(88,169,145,.12);background:white}
+    .actions{display:flex;gap:10px;align-items:center;margin-top:18px;flex-wrap:wrap}.primary,.secondary{border:0;border-radius:13px;padding:13px 18px;font:700 14px 'DM Sans';cursor:pointer;transition:.2s}.primary{background:var(--green);color:white;box-shadow:0 8px 20px rgba(23,107,87,.2)}.primary:hover{background:#105b49;transform:translateY(-2px)}.primary:disabled{opacity:.55;cursor:wait;transform:none}.secondary{background:#edf1e9;color:#39534c}.secondary:hover{background:#e2e9df}
+    .hero{background:linear-gradient(140deg,#1c5447,#173a33);color:white;overflow:hidden;position:relative;min-height:200px}.hero:after{content:"";position:absolute;width:210px;height:210px;border:42px solid rgba(217,238,148,.12);border-radius:50%;right:-75px;top:-80px}.hero .number{font:800 58px Manrope;color:var(--lime);letter-spacing:-.06em}.hero p{color:#bcd2cc;max-width:310px}.tips{display:grid;gap:10px;margin-top:18px}.tip{display:flex;gap:10px;padding:12px;background:#f1f4ec;border-radius:13px;color:#52645e;font-size:13px}.tip b{color:var(--green)}
+    .result{margin-top:18px;display:none}.result.show{display:block}.result-head{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:16px}.result-content{white-space:pre-wrap;line-height:1.72;color:#334741;font-size:15px;max-height:650px;overflow:auto;padding-right:8px}.result-content::-webkit-scrollbar{width:7px}.result-content::-webkit-scrollbar-thumb{background:#cbd8d2;border-radius:9px}
+    .chat-card{height:calc(100vh - 155px);min-height:540px;display:flex;flex-direction:column}.messages{flex:1;overflow:auto;display:flex;flex-direction:column;gap:14px;padding:6px 4px 18px}.empty{margin:auto;text-align:center;color:var(--muted);max-width:390px}.empty-icon{font-size:44px;margin-bottom:12px}.message{max-width:82%;padding:14px 16px;border-radius:17px;line-height:1.55;white-space:pre-wrap;font-size:14px}.message.user{align-self:flex-end;background:var(--green);color:white;border-bottom-right-radius:5px}.message.assistant{align-self:flex-start;background:#edf2eb;color:#263c36;border-bottom-left-radius:5px}.composer{display:flex;gap:10px;border-top:1px solid var(--line);padding-top:16px}.composer textarea{min-height:50px;max-height:130px}.composer button{align-self:flex-end}
+    .loader{display:inline-flex;gap:5px;align-items:center}.loader span{width:7px;height:7px;background:currentColor;border-radius:50%;animation:bop 1s infinite}.loader span:nth-child(2){animation-delay:.15s}.loader span:nth-child(3){animation-delay:.3s}@keyframes bop{0%,60%,100%{transform:none;opacity:.35}30%{transform:translateY(-5px);opacity:1}}
+    .toast{position:fixed;right:24px;bottom:24px;z-index:5;background:#173c34;color:white;padding:14px 18px;border-radius:13px;box-shadow:var(--shadow);transform:translateY(30px);opacity:0;pointer-events:none;transition:.25s;max-width:360px}.toast.show{opacity:1;transform:none}.toast.error{background:var(--danger)}
+    @media(max-width:900px){.shell{grid-template-columns:1fr;padding:10px}.sidebar{min-height:auto;position:static}.brand{padding-bottom:14px}.nav{grid-template-columns:repeat(2,1fr)}.status-card{margin-top:14px}.grid{grid-template-columns:1fr}.hero{display:none}main{padding:12px}.chat-card{height:70vh}.pill{display:none}}
+    @media(max-width:570px){.fields{grid-template-columns:1fr}.field.full{grid-column:auto}.topbar{align-items:flex-end}.card{padding:18px}.message{max-width:92%}.nav button{padding:11px 8px}}
+  </style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <div class="brand"><div class="logo">N</div><div><strong>Nexo</strong><small>Project Intelligence</small></div></div>
+    <nav class="nav">
+      <button class="active" data-view="project"><i>✦</i>Nuevo análisis</button>
+      <button data-view="chat"><i>◌</i>Conversación</button>
+    </nav>
+    <div class="status-card"><div class="status-row"><span class="dot" id="dot"></span><span id="statusText">Comprobando...</span></div><small id="modelText">Conectando con LM Studio</small></div>
+  </aside>
+  <main>
+    <header class="topbar"><div><div class="eyebrow">Planificación inteligente</div><h1 id="pageTitle">Diseña tu próximo proyecto</h1></div><div class="pill">IA local · datos privados</div></header>
+
+    <section class="view active" id="projectView">
+      <div class="grid">
+        <div class="card">
+          <h2>Cuéntanos sobre tu proyecto</h2><p class="sub">Completa los datos esenciales y Nexo construirá un plan estratégico.</p>
+          <form id="projectForm"><div class="fields">
+            <div class="field"><label for="nombre">Nombre</label><input id="nombre" name="nombre" placeholder="Ej. Plataforma de inventario" required></div>
+            <div class="field"><label for="duracion">Duración estimada</label><input id="duracion" name="duracion" placeholder="Ej. 12 semanas" required></div>
+            <div class="field full"><label for="objetivo">Objetivo general</label><textarea id="objetivo" name="objetivo" placeholder="¿Qué resultado deseas conseguir?" required></textarea></div>
+            <div class="field"><label for="recursos">Recursos disponibles</label><textarea id="recursos" name="recursos" placeholder="Equipo, presupuesto, tecnología..." required></textarea></div>
+            <div class="field"><label for="restricciones">Restricciones</label><textarea id="restricciones" name="restricciones" placeholder="Tiempo, alcance, normativa..." required></textarea></div>
+            <div class="field full"><label for="entregables">Principales entregables</label><textarea id="entregables" name="entregables" placeholder="Productos o hitos esperados" required></textarea></div>
+          </div><div class="actions"><button class="primary" id="analyzeBtn" type="submit">Generar análisis ✦</button><button class="secondary" type="reset">Limpiar</button></div></form>
+        </div>
+        <aside class="card hero"><div class="number">7</div><h2>dimensiones estratégicas</h2><p>Actividades, fases, riesgos, mitigación, prioridades, recomendaciones y la próxima acción.</p><div class="tips"><div class="tip"><b>01</b> Sé específico con las restricciones.</div><div class="tip"><b>02</b> Incluye los recursos realmente disponibles.</div></div></aside>
+      </div>
+      <article class="card result" id="result"><div class="result-head"><div><h2>Análisis generado</h2><p class="sub" style="margin:3px 0 0">Puedes continuar refinándolo en Conversación.</p></div><button class="secondary" id="saveBtn">Guardar resultado</button></div><div class="result-content" id="resultContent"></div></article>
+    </section>
+
+    <section class="view" id="chatView"><div class="card chat-card"><div class="messages" id="messages"><div class="empty" id="emptyChat"><div class="empty-icon">◌</div><h2>Refina tu estrategia</h2><p>Pregunta sobre el análisis, solicita cambios o explora escenarios. La conversación conserva el contexto.</p></div></div><form class="composer" id="chatForm"><textarea id="chatInput" placeholder="Escribe una consulta..." required></textarea><button class="primary" id="sendBtn">Enviar</button></form><div class="actions"><button class="secondary" id="resetBtn">Nueva conversación</button></div></div></section>
+  </main>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+  const $=s=>document.querySelector(s), $$=s=>document.querySelectorAll(s);
+  const toast=(msg,error=false)=>{const e=$('#toast');e.textContent=msg;e.className='toast show'+(error?' error':'');clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>e.className='toast',3800)};
+  const loading='<span class="loader"><span></span><span></span><span></span></span>';
+  async function api(path,options={}){const r=await fetch(path,{headers:{'Content-Type':'application/json'},...options});const data=await r.json();if(!r.ok)throw new Error(data.error||'No fue posible completar la solicitud.');return data}
+  async function status(){try{const s=await api('/api/status');$('#dot').classList.toggle('ok',s.conectado);$('#statusText').textContent=s.conectado?'LM Studio conectado':'Modelo no disponible';$('#modelText').textContent=s.modelo}catch(e){$('#statusText').textContent='Sin conexión';$('#modelText').textContent=e.message}}
+  function switchView(name){$$('.view').forEach(v=>v.classList.remove('active'));$$('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===name));$('#'+name+'View').classList.add('active');$('#pageTitle').textContent=name==='project'?'Diseña tu próximo proyecto':'Conversación estratégica'}
+  $$('.nav button').forEach(b=>b.onclick=()=>switchView(b.dataset.view));
+  function addMessage(role,text){$('#emptyChat')?.remove();const e=document.createElement('div');e.className='message '+role;e.textContent=text;$('#messages').append(e);$('#messages').scrollTop=$('#messages').scrollHeight}
+  $('#projectForm').onsubmit=async e=>{e.preventDefault();const btn=$('#analyzeBtn'),old=btn.innerHTML;btn.disabled=true;btn.innerHTML=loading+' Analizando';const data=Object.fromEntries(new FormData(e.target));try{const r=await api('/api/project',{method:'POST',body:JSON.stringify(data)});$('#resultContent').textContent=r.respuesta;$('#result').classList.add('show');addMessage('user','Analiza el proyecto: '+data.nombre);addMessage('assistant',r.respuesta);$('#result').scrollIntoView({behavior:'smooth'});toast('Análisis completado')}catch(err){toast(err.message,true)}finally{btn.disabled=false;btn.innerHTML=old}};
+  $('#chatForm').onsubmit=async e=>{e.preventDefault();const input=$('#chatInput'),text=input.value.trim(),btn=$('#sendBtn');if(!text)return;addMessage('user',text);input.value='';btn.disabled=true;btn.innerHTML=loading;const pending=document.createElement('div');pending.className='message assistant';pending.innerHTML=loading;$('#messages').append(pending);try{const r=await api('/api/chat',{method:'POST',body:JSON.stringify({mensaje:text})});pending.remove();addMessage('assistant',r.respuesta)}catch(err){pending.remove();toast(err.message,true)}finally{btn.disabled=false;btn.textContent='Enviar'}};
+  $('#chatInput').onkeydown=e=>{if(e.key==='Enter'&&!e.shiftKey){e.preventDefault();$('#chatForm').requestSubmit()}};
+  $('#saveBtn').onclick=async()=>{const nombre=prompt('Nombre para el archivo:','analisis_proyecto');if(!nombre)return;try{const r=await api('/api/save',{method:'POST',body:JSON.stringify({nombre})});toast('Guardado en '+r.ruta)}catch(e){toast(e.message,true)}};
+  $('#resetBtn').onclick=async()=>{if(!confirm('¿Iniciar una conversación nueva?'))return;try{await api('/api/reset',{method:'POST',body:'{}'});$('#messages').innerHTML='<div class="empty" id="emptyChat"><div class="empty-icon">◌</div><h2>Nueva conversación</h2><p>El contexto anterior fue eliminado.</p></div>';$('#result').classList.remove('show');toast('Conversación reiniciada')}catch(e){toast(e.message,true)}};
+  status();setInterval(status,30000);
+</script>
+</body>
+</html>
